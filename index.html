@@ -469,6 +469,67 @@ body { font-family: var(--ff-body); background: var(--cream); color: var(--ink);
 .outcome-title { font-weight: 700; font-size: 0.9rem; color: #fff; margin-bottom: 7px; }
 .outcome-text { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
 
+/* ─── GALLERY ──────────────────────────────────────── */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  position: relative; overflow: hidden; border-radius: 14px;
+  aspect-ratio: 4/3; box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.07); transition: all 0.3s;
+}
+.gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.16); }
+
+/* ─── VIDEO CAROUSEL ───────────────────────────────── */
+.video-carousel-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+
+.carousel-arrow {
+  width: 54px; height: 54px;
+  background: rgba(204,0,0,0.15); border: 2px solid rgba(204,0,0,0.3);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; color: var(--red); cursor: pointer;
+  transition: all 0.22s; flex-shrink: 0;
+}
+.carousel-arrow:hover {
+  background: rgba(204,0,0,0.25); border-color: var(--red); transform: scale(1.12);
+}
+
+.video-carousel-container {
+  position: relative; width: 100%; max-width: 500px;
+  aspect-ratio: 9/16; background: #000; border-radius: 16px;
+  overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  margin: 0 auto;
+}
+
+.video-slide {
+  position: absolute; inset: 0; display: none !important;
+  animation: fadeInVideo 0.4s ease;
+}
+.video-slide[style*="display: block"] { display: block !important; }
+
+@keyframes fadeInVideo {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.video-slide video {
+  width: 100%; height: 100%; object-fit: contain; background: #000;
+}
+
+.indicator {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255,255,255,0.25); transition: all 0.22s;
+  border: 2px solid transparent;
+}
+.indicator.active {
+  background: var(--red); width: 32px; border-radius: 6px;
+  border-color: var(--red);
+}
+
 /* tagline strip */
 .tagline-strip {
   text-align: center; padding: 56px 6%;
@@ -639,6 +700,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   .career-grid  { grid-template-columns: repeat(2, 1fr); }
   .prog-intro   { grid-template-columns: 1fr; gap: 20px; }
   .outcomes-grid{ grid-template-columns: repeat(3, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   #nav { padding: 0 4%; }
   .sec { padding: 80px 4%; }
   #contact { padding: 70px 4% 0; }
@@ -684,6 +746,14 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   /* Outcomes */
   .outcomes-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .outcome-card  { padding: 22px 16px; }
+
+  /* Gallery */
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  /* Video Carousel */
+  .video-carousel-wrap { gap: 16px; }
+  .carousel-arrow { width: 50px; height: 50px; }
+  .video-carousel-container { max-width: 500px; aspect-ratio: 9/16; }
 
   /* Tagline */
   .tagline-strip { padding: 40px 5%; }
@@ -762,6 +832,15 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   .outcomes-grid { grid-template-columns: 1fr; }
   .outcome-card  { padding: 20px 16px; }
 
+  /* Gallery */
+  .gallery-grid { grid-template-columns: 1fr; gap: 16px; }
+  .gallery-item { border-radius: 10px; }
+
+  /* Video Carousel */
+  .video-carousel-wrap { gap: 12px; }
+  .carousel-arrow { width: 48px; height: 48px; font-size: 1.4rem; }
+  .video-carousel-container { max-width: 100%; aspect-ratio: 9/16; }
+
   /* Tagline */
   .tagline-strip p { font-size: clamp(1.2rem, 5vw, 1.8rem); }
   .tagline-strip   { padding: 36px 5%; }
@@ -835,7 +914,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
     <li><a href="#career">Career Guidance</a></li>
     <li><a href="#vision">Vision & Mission</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#admission" class="cta">Apply Now</a></li>
+    <li><a href="#admission" class="cta">Enquire Now</a></li>
   </ul>
 
   <div class="nav-ham" onclick="toggleNav()">
@@ -849,7 +928,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   <a href="#career"  onclick="toggleNav()">Career Guidance</a>
   <a href="#vision"  onclick="toggleNav()">Vision & Mission</a>
   <a href="#contact" onclick="toggleNav()">Contact</a>
-  <a href="#admission" onclick="toggleNav()">Apply Now →</a>
+  <a href="#admission" onclick="toggleNav()">Enquire Now →</a>
 </div>
 
 <!-- ═══ HERO ════════════════════════════════════════ -->
@@ -861,7 +940,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   <div class="hero-inner">
     <div class="hero-eyebrow">
       <div class="hero-eyebrow-dot"></div>
-      ⭐ 5.0 Rated &nbsp;·&nbsp; 32 Reviews &nbsp;·&nbsp; Est. 2025 &nbsp;·&nbsp; Tumkur
+      ⭐ 5.0 Rated &nbsp;·&nbsp; 32 Reviews &nbsp;·&nbsp; Est. 2024 &nbsp;·&nbsp; Tumkur
     </div>
 
     <h1 class="hero-h1">
@@ -877,15 +956,14 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
     </p>
 
     <div class="hero-pills">
-      <span class="pill">CET · NEET · IIT JEE</span>
-      <span class="pill">Class VI – XII</span>
-      <span class="pill">Career Guidance</span>
+      <span class="pill">Expert Faculty</span>
+      <span class="pill">Career Counselling</span>
       <span class="pill">Personality Development</span>
       <span class="pill">EMI Available</span>
     </div>
 
     <div class="hero-actions">
-      <a href="#admission" class="btn-red">Apply for Admission</a>
+      <a href="#admission" class="btn-red">Enquire Now</a>
       <a href="#programs"  class="btn-ghost">Explore Programs</a>
     </div>
   </div>
@@ -929,13 +1007,13 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
       <div class="sec-label">About Us</div>
       <h2 class="sec-title">More Than a Coaching Centre</h2>
       <p style="font-size:0.97rem;color:var(--muted);line-height:1.8;margin-bottom:18px;">
-        Abhyas Academy, located at Sira Gate, Tumkur, was established in 2025 with a singular purpose — to transform how students learn, grow, and prepare for their future.
+        Abhyas Academy, located at Sira Gate, Tumkur, was established in 2024 with a singular purpose — to transform how students learn, grow, and prepare for their future.
       </p>
       <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;margin-bottom:18px;">
         We combine expert academic coaching with personality development, career guidance, and life skills training to build students who are not just exam-ready, but truly future-ready.
       </p>
       <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;">
-        With smartboard-powered classrooms, small batch sizes, interest-free EMI options, and a faculty that gives personal attention to every student — Abhyas Academy stands apart as Tumkur's most trusted educational institution.
+        Our Student Excellence &amp; Future Readiness Program goes beyond academics — combining personality development, soft skills training, and career counselling to ensure every student becomes confident, disciplined, and truly career-ready.
       </p>
 
       <div class="about-stat-row">
@@ -1020,10 +1098,10 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
 
   <!-- Special module -->
   <div class="special-module">
-    <div class="special-badge">⚡ Special Module · 9th &amp; 10th Students</div>
+    <div class="special-badge">⚡ Special Module · All Students</div>
     <div class="special-title">Decision-Making Skills</div>
     <div class="special-text">
-      Students at this stage face important academic and personal choices. This module helps them develop critical thinking, problem-solving abilities, and confidence in making the right decisions for their future. Through real-world scenarios, group discussions, and mentoring sessions, students build the clarity and courage to choose wisely.
+      Students at every stage face important academic and personal choices. This module helps develop critical thinking, problem-solving abilities, and confidence in making the right decisions for your future. Through real-world scenarios, group discussions, and mentoring sessions, build the clarity and courage to choose wisely.
     </div>
   </div>
 </section>
@@ -1033,7 +1111,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   <div class="sec-label">Career Guidance Program</div>
   <h2 class="sec-title">Know Your Path. Own Your Future.</h2>
   <p class="sec-sub">
-    For 9th, 10th, 1st PUC &amp; 2nd PUC students — structured guidance to understand their strengths, interests, educational opportunities, and career pathways.
+    Structured guidance to understand your strengths, interests, educational opportunities, and diverse career pathways — tailored for every learner.
   </p>
 
   <div class="career-grid">
@@ -1075,24 +1153,35 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
         <li>Indian Air Force</li>
         <li>Defence Officer Entry Programs</li>
       </ul>
+    <div class="career-card">
+      <div class="career-icon">🏛️</div>
+      <div class="career-name">Government Jobs</div>
+      <div class="career-for">Career Counselling</div>
+      <ul class="career-list">
+        <li>UPSC Civil Services (IAS/IPS)</li>
+        <li>Bank PO & Clerk Exams</li>
+        <li>Railway Board Exams</li>
+        <li>SSC (Staff Selection Commission)</li>
+        <li>Teaching & Education Posts</li>
+        <li>Police & Law Enforcement</li>
+      </ul>
     </div>
   </div>
 
+  <!-- Government Jobs note -->
+  <div style="background:#fff;border:1px solid rgba(0,0,0,0.07);border-left:4px solid #1e5a96;border-radius:10px;padding:22px 26px;margin-top:24px;margin-bottom:32px;">
+    <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;">
+      <strong style="color:var(--ink);">Government Job Counselling Programme:</strong> Our specialized module guides students through the vast landscape of government career opportunities. We provide comprehensive preparation strategies, exam patterns, eligibility requirements, and career progression insights for various prestigious government positions across central, state, and local levels.
+    </p>
+  </div>
+
   <!-- Defence note -->
-  <div style="background:#fff;border:1px solid rgba(0,0,0,0.07);border-left:4px solid var(--gold);border-radius:10px;padding:22px 26px;margin-top:24px;margin-bottom:32px;">
+  <div style="background:#fff;border:1px solid rgba(0,0,0,0.07);border-left:4px solid var(--gold);border-radius:10px;padding:22px 26px;margin-bottom:32px;">
     <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;">
       <strong style="color:var(--ink);">Why Defence Guidance?</strong> Many students are unaware of the excellent opportunities available through the Defence Services. This module creates awareness and motivation to pursue prestigious careers — covering eligibility, preparation strategies, physical fitness requirements, career growth, and the honor of serving the nation.
     </p>
   </div>
 
-  <!-- Target audience -->
-  <div class="target-bar">
-    <span class="target-bar-label">Who Is This For</span>
-    <span class="target-pill">9th Standard</span>
-    <span class="target-pill">10th Standard</span>
-    <span class="target-pill">1st PUC</span>
-    <span class="target-pill">2nd PUC</span>
-  </div>
 </section>
 
 <!-- ═══ OUTCOMES ══════════════════════════════════════ -->
@@ -1111,8 +1200,59 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
   </div>
 </section>
 
-<!-- ═══ TAGLINE ═══════════════════════════════════════ -->
-<div class="tagline-strip">
+<!-- ═══ GALLERY ═══════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-label" style="text-align:center;">Our Space</div>
+  <h2 class="sec-title" style="text-align:center;">Gallery</h2>
+  <p class="sec-sub" style="text-align:center;margin:0 auto 48px;">A glimpse into Abhyas Academy — where learning, growth, and excellence thrive.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="1.jpeg" alt="Abhyas Academy - Classroom & Campus" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO TESTIMONIALS ════════════════════════════ -->
+<section class="sec sec-dark">
+  <div class="sec-label sec-label-light" style="text-align:center;">Stories of Success</div>
+  <h2 class="sec-title sec-title-light" style="text-align:center;">Student Testimonials</h2>
+  <p class="sec-sub sec-sub-light" style="text-align:center;margin:0 auto 48px;">Hear directly from students who have transformed their lives through our programs.</p>
+
+  <div class="video-carousel-wrap">
+    <button class="carousel-arrow carousel-arrow-left" onclick="prevVideo()" title="Previous testimonial">❮</button>
+    
+    <div class="video-carousel-container">
+      <div class="video-slide" id="video-1" style="display:block;">
+        <video width="100%" height="100%" controls style="border-radius:16px;object-fit:cover;">
+          <source src="v1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-slide" id="video-2" style="display:none;">
+        <video width="100%" height="100%" controls style="border-radius:16px;object-fit:cover;">
+          <source src="v2.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-slide" id="video-3" style="display:none;">
+        <video width="100%" height="100%" controls style="border-radius:16px;object-fit:cover;">
+          <source src="v3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <button class="carousel-arrow carousel-arrow-right" onclick="nextVideo()" title="Next testimonial">❯</button>
+  </div>
+
+  <!-- Video indicators/dots -->
+  <div class="video-indicators" style="display:flex;justify-content:center;gap:10px;margin-top:28px;">
+    <span class="indicator" onclick="goToVideo(1)" id="ind-1" style="cursor:pointer;"></span>
+    <span class="indicator" onclick="goToVideo(2)" id="ind-2" style="cursor:pointer;"></span>
+    <span class="indicator" onclick="goToVideo(3)" id="ind-3" style="cursor:pointer;"></span>
+  </div>
+</section>
   <p>"Inspiring Minds, Building Confidence, Shaping Futures."</p>
 </div>
 
@@ -1158,13 +1298,13 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
 
 <!-- ═══ ADMISSION FORM ════════════════════════════════ -->
 <section id="admission" class="sec sec-alt">
-  <div class="sec-label" style="text-align:center;">Admissions Open</div>
-  <h2 class="sec-title" style="text-align:center;">Apply for Admission</h2>
-  <p class="sec-sub" style="text-align:center;margin:0 auto 48px;">Fill in your details and our team will call you within 24 hours to guide you through the process.</p>
+  <div class="sec-label" style="text-align:center;">Get In Touch</div>
+  <h2 class="sec-title" style="text-align:center;">Enquire About Our Programs</h2>
+  <p class="sec-sub" style="text-align:center;margin:0 auto 48px;">Fill in your details and our team will call you within 24 hours to tell you more about our programs.</p>
 
   <div class="form-wrap">
     <div class="form-head">Enquiry Form</div>
-    <div class="form-tagline">Our admissions team will reach out to you shortly. No spam, ever.</div>
+    <div class="form-tagline">Fill in your details and our team will reach out to you shortly. No spam, ever.</div>
 
     <div id="admForm">
       <div class="f-row">
@@ -1177,25 +1317,14 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
       </div>
       <div class="f-row">
         <div class="f-group">
-          <label>Class / Program Interested In *</label>
+          <label>Program Interested In *</label>
           <select id="f_course" required>
-            <option value="">Select Class / Program</option>
-            <optgroup label="School Classes">
-              <option>Class VI</option><option>Class VII</option><option>Class VIII</option>
-              <option>Class IX</option><option>Class X</option><option>Class XI</option><option>Class XII</option>
-            </optgroup>
-            <optgroup label="Competitive Exams">
-              <option>CET Coaching</option><option>KCET Coaching</option>
-              <option>NEET Coaching</option><option>IIT JEE Coaching</option>
-            </optgroup>
-            <optgroup label="Higher Education">
-              <option>1st PUC (Science)</option><option>1st PUC (Commerce)</option>
-              <option>2nd PUC (Science)</option><option>2nd PUC (Commerce)</option><option>B.Sc</option>
-            </optgroup>
-            <optgroup label="Special Programs">
+            <option value="">Select Program</option>
+            <optgroup label="Our Programs">
               <option>Student Excellence Program</option>
-              <option>Career Guidance Program</option>
-              <option>Defence Career Module</option>
+              <option>Career Counselling Program</option>
+              <option>Defence Career Counselling</option>
+              <option>Government Job Counselling</option>
             </optgroup>
           </select>
         </div>
@@ -1211,13 +1340,13 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
       <button type="button" class="f-submit" onclick="submitForm()">
         Submit Enquiry — Our Team Will Call You! 📞
       </button>
-      <p class="f-note">By submitting, you agree to be contacted by our admissions team. <strong>No spam, ever.</strong></p>
+      <p class="f-note">By submitting, you agree to be contacted by our team. <strong>No spam, ever.</strong></p>
     </div>
 
     <div class="f-success" id="admSuccess">
       <div class="f-success-icon">✓</div>
       <h3>Enquiry Received!</h3>
-      <p>Thank you! Our admissions team will call you within 24 hours.<br>You can also reach us directly at <strong>08511760642</strong> or WhatsApp us anytime.</p>
+      <p>Thank you! Our team will call you within 24 hours.<br>You can also reach us directly at <strong>7019890902</strong> (WhatsApp available) or contact us anytime.</p>
     </div>
   </div>
 </section>
@@ -1232,7 +1361,7 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
         <div class="c-icon">📍</div>
         <div>
           <div class="c-lbl">Address</div>
-          <div class="c-val">80 Feet Road, Opposite to Aditi Hospital,<br>Sira Gate, Tumkur – 572106, Karnataka</div>
+          <div class="c-val">Sira Gate, Tumkur, Karnataka</div>
         </div>
       </div>
 
@@ -1240,24 +1369,24 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
         <div class="c-icon">📞</div>
         <div>
           <div class="c-lbl">Phone</div>
-          <div class="c-val"><a href="tel:08511760642">08511760642</a></div>
+          <div class="c-val"><a href="https://wa.me/917019890902">7019890902 (WhatsApp)</a></div>
         </div>
       </div>
 
       <div class="c-item">
         <div class="c-icon">⏰</div>
         <div>
-          <div class="c-lbl">Working Hours</div>
+          <div class="c-lbl">Evening Classes</div>
           <div class="c-timing">
-            <div class="c-timing-row"><span>Monday – Saturday</span><span>6:00 AM – 8:30 PM</span></div>
-            <div class="c-timing-row"><span>Sunday</span><span>6:00 AM – 8:30 PM</span></div>
+            <div class="c-timing-row"><span>Monday – Saturday</span><span>5:00 PM – 9:00 PM</span></div>
+            <div class="c-timing-row"><span>Sunday</span><span>5:00 PM – 9:00 PM</span></div>
           </div>
         </div>
       </div>
 
       <div class="c-social-row">
-        <a href="https://wa.me/918511760642" target="_blank" class="c-social" title="WhatsApp">💬</a>
-        <a href="tel:08511760642" class="c-social" title="Call">📞</a>
+        <a href="https://wa.me/917019890902" class="c-social" title="WhatsApp">💬</a>
+        <a href="https://wa.me/917019890902" class="c-social" title="WhatsApp">💬</a>
         <a href="https://www.linkedin.com/company/abhyas-academy-tumkur" target="_blank" class="c-social" title="LinkedIn" style="font-size:0.9rem;">in</a>
         <a href="#" class="c-social" title="Facebook">f</a>
         <a href="#" class="c-social" title="Instagram">ig</a>
@@ -1268,11 +1397,11 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
       <div class="map-box">
         <div class="map-ico">🗺️</div>
         <strong>Abhyas Academy, Sira Gate, Tumkur</strong>
-        <p>80 Feet Road, Opposite to Aditi Hospital<br>Tumkur – 572106, Karnataka</p>
+        <p>Sira, Tumkur, Karnataka</p>
         <a href="https://maps.google.com/?q=Abhyas+Academy+Sira+Gate+Tumkur+Karnataka" target="_blank">📍 Open in Google Maps →</a>
       </div>
 
-      <a href="https://wa.me/918511760642?text=Hi!%20I'm%20interested%20in%20Abhyas%20Academy.%20Please%20share%20more%20details." target="_blank" class="wa-box">
+      <a href="https://wa.me/917019890902?text=Hi!%20I'm%20interested%20in%20Abhyas%20Academy.%20Please%20share%20more%20details." target="_blank" class="wa-box">
         <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:white;flex-shrink:0;">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
         </svg>
@@ -1283,12 +1412,12 @@ footer a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75
 </section>
 
 <footer>
-  <p>© 2025 Abhyas Academy, Tumkur. All rights reserved.</p>
-  <p>Sira Gate, Tumkur – 572106, Karnataka &nbsp;|&nbsp; <a href="tel:08511760642">08511760642</a></p>
+  <p>© 2024 Abhyas Academy, Tumkur. All rights reserved.</p>
+  <p>Sira, Tumkur, Karnataka &nbsp;|&nbsp; <a href="https://wa.me/917019890902">7019890902 (WhatsApp)</a></p>
 </footer>
 
 <!-- Floating WhatsApp -->
-<a href="https://wa.me/918511760642?text=Hi!%20I%20want%20to%20know%20more%20about%20Abhyas%20Academy." target="_blank" class="wa-float" title="Chat on WhatsApp">
+<a href="https://wa.me/917019890902?text=Hi!%20I%20want%20to%20know%20more%20about%20Abhyas%20Academy." target="_blank" class="wa-float" title="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:white;">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
   </svg>
@@ -1350,6 +1479,41 @@ async function submitForm() {
   document.getElementById('admForm').style.display    = 'none';
   document.getElementById('admSuccess').style.display = 'block';
 }
+
+// Video Carousel Functions
+let currentVideo = 1;
+const totalVideos = 3;
+
+function showVideo(n) {
+  // Hide all videos
+  for (let i = 1; i <= totalVideos; i++) {
+    document.getElementById('video-' + i).style.display = 'none';
+    document.getElementById('ind-' + i).classList.remove('active');
+  }
+  // Show current video
+  document.getElementById('video-' + n).style.display = 'block';
+  document.getElementById('ind-' + n).classList.add('active');
+  // Pause any playing videos
+  document.querySelectorAll('.video-slide video').forEach(v => v.pause());
+}
+
+function nextVideo() {
+  currentVideo = currentVideo === totalVideos ? 1 : currentVideo + 1;
+  showVideo(currentVideo);
+}
+
+function prevVideo() {
+  currentVideo = currentVideo === 1 ? totalVideos : currentVideo - 1;
+  showVideo(currentVideo);
+}
+
+function goToVideo(n) {
+  currentVideo = n;
+  showVideo(currentVideo);
+}
+
+// Initialize first video
+showVideo(1);
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a => {
